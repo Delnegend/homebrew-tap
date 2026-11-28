@@ -1,7 +1,6 @@
 class Rsrpc < Formula
   desc "Discord Rich Presence server for Linux and macOS"
   homepage "https://github.com/Delnegend/rsRPC"
-  version "0.30.2"
   license "MIT"
 
   livecheck do
@@ -11,16 +10,9 @@ class Rsrpc < Formula
 
   # macOS builds from the release tag: only linux x64 ships prebuilt.
   on_macos do
-    on_arm do
-      url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.2.tar.gz"
-      sha256 "9023ed9b4077147d2b61291be6013f617f83599be7e2b31fdf3df8d4b0fff383"
-      depends_on "rust" => :build
-    end
-    on_intel do
-      url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.2.tar.gz"
-      sha256 "9023ed9b4077147d2b61291be6013f617f83599be7e2b31fdf3df8d4b0fff383"
-      depends_on "rust" => :build
-    end
+    url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.2.tar.gz"
+    sha256 "9023ed9b4077147d2b61291be6013f617f83599be7e2b31fdf3df8d4b0fff383"
+    depends_on "rust" => :build
   end
 
   on_linux do
@@ -47,8 +39,8 @@ class Rsrpc < Formula
     # The IPC socket resolves under $XDG_RUNTIME_DIR, never the working
     # directory, but pin it so nothing inherits the installer's cwd.
     working_dir HOMEBREW_PREFIX
-    log_path "/tmp/rsrpc.log"
-    error_log_path "/tmp/rsrpc.error.log"
+    log_path var/"log/rsrpc.log"
+    error_log_path var/"log/rsrpc.error.log"
   end
 
   def install
@@ -56,10 +48,11 @@ class Rsrpc < Formula
       # Install crate without std_cargo_args --locked flag.
       cli = Dir["crates/cli", "crates/rsrpc"].first
       system "cargo", "install", "--path", cli, "--root", prefix
-      bin.install Dir["bin/rsrpc", "bin/rsrpc-cli"].first => "rsrpc"
+      mv bin/"rsrpc-cli", bin/"rsrpc" if (bin/"rsrpc-cli").exist? && !(bin/"rsrpc").exist?
     else
       # Extract binary from release archive wrapper directory.
-      bin.install Dir["**/rsrpc*"].find { |f| File.file?(f) } => "rsrpc"
+      binary = Dir["**/rsrpc", "**/rsrpc-cli"].find { |f| File.file?(f) }
+      bin.install binary => "rsrpc"
     end
   end
 
@@ -69,7 +62,7 @@ class Rsrpc < Formula
         brew services start rsrpc
 
       Follow the logs with:
-        tail -f /tmp/rsrpc.log
+        tail -f #{var}/log/rsrpc.log
     EOS
   end
 

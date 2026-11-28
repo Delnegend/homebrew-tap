@@ -1,7 +1,6 @@
 class MikrotikMcp < Formula
   desc "MCP server for managing MikroTik routers through the RouterOS API"
   homepage "https://github.com/Delnegend/mikrotik-mcp-server"
-  version "0.4.4"
   license "MIT"
 
   livecheck do
@@ -9,7 +8,8 @@ class MikrotikMcp < Formula
     strategy :github_releases
   end
 
-  head "https://github.com/Delnegend/mikrotik-mcp-server.git", branch: "master" do
+  head do
+    url "https://github.com/Delnegend/mikrotik-mcp-server.git", branch: "master"
     depends_on "go" => :build
   end
 
@@ -17,16 +17,9 @@ class MikrotikMcp < Formula
   # platform builds from the source tag, so the formula and the release
   # assets cannot disagree about what exists.
   on_macos do
-    on_arm do
-      url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.4.tar.gz"
-      sha256 "29e45b0557306cc747387e92f5335aec6b992ba24fa19ec3874ec26bfb308b4b"
-      depends_on "go" => :build
-    end
-    on_intel do
-      url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.4.tar.gz"
-      sha256 "29e45b0557306cc747387e92f5335aec6b992ba24fa19ec3874ec26bfb308b4b"
-      depends_on "go" => :build
-    end
+    url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.4.tar.gz"
+    sha256 "29e45b0557306cc747387e92f5335aec6b992ba24fa19ec3874ec26bfb308b4b"
+    depends_on "go" => :build
   end
 
   on_linux do
@@ -45,6 +38,9 @@ class MikrotikMcp < Formula
     if build.head? || File.exist?("go.mod")
       ldflags = "-s -w -X main.version=#{version}"
       system "go", "build", *std_go_args(ldflags: ldflags), "."
+      if File.directory?("cmd/rosbackup")
+        system "go", "build", *std_go_args(output: bin/"rosbackup", ldflags: ldflags), "./cmd/rosbackup"
+      end
     else
       bin.install "mikrotik-mcp"
       bin.install "rosbackup" if File.exist?("rosbackup")

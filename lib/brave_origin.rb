@@ -17,12 +17,12 @@ class BraveOriginFormula < Formula
   # the version, which is what makes the check work: nightly and beta builds
   # ship under the same plain semantic tags as the stable release, so the
   # newest tag is usually a build this formula does not track.
-  def self.channel(name)
+  def self.channel(name, arch: nil)
     @channel_name = name
     livecheck do
       url "https://github.com/brave/brave-browser/releases"
       strategy :github_releases do |releases|
-        BraveOriginFormula.channel_versions(releases, name)
+        BraveOriginFormula.channel_versions(releases, name, arch: arch)
       end
     end
     # Homebrew publishes the desktop entry and icon into the prefix's share
@@ -49,11 +49,12 @@ class BraveOriginFormula < Formula
     end
   end
 
-  # Highest version that actually ships this channel's Linux archive for any
-  # architecture. Versions are compared numerically; a plain string sort puts
-  # 1.9.10 below 1.99.9.
-  def self.channel_versions(releases, name)
-    pattern = /\A#{Regexp.escape(name)}-(\d+\.\d+\.\d+)-linux-[a-z0-9_]+\.zip\z/
+  # Highest version that actually ships this channel's Linux archive for the
+  # requested architecture (or any architecture when `arch` is nil). Versions are
+  # compared numerically; a plain string sort puts 1.9.10 below 1.99.9.
+  def self.channel_versions(releases, name, arch: nil)
+    arch_pattern = arch ? Regexp.escape(arch) : "[a-z0-9_]+"
+    pattern = /\A#{Regexp.escape(name)}-(\d+\.\d+\.\d+)-linux-#{arch_pattern}\.zip\z/
     versions = releases.flat_map do |release|
       release["assets"].to_a.filter_map { |asset| asset["name"][pattern, 1] }
     end
@@ -100,7 +101,17 @@ class BraveOriginFormula < Formula
     # the ELF binary, and everything else (locales, .pak files, resources) is
     # looked up relative to it, so the tree has to stay in one directory.
     libexec.install Dir["*"]
-    (bin/channel).write_env_script libexec/"brave", { "CHROME_WRAPPER" => libexec/channel }
+    # Prefer Brave's own wrapper script, which sets CHROME_VERSION_EXTRA,
+    # GNOME_DISABLE_CRASH_DIALOG, and ensures mimeapps.list exists.
+    if (libexec/channel).exist?
+      bin.install_symlink libexec/channel
+    else
+      extra = channel.delete_prefix("brave-origin").delete_prefix("-")
+      (bin/channel).write_env_script libexec/"brave", {
+        "CHROME_WRAPPER"       => libexec/channel,
+        "CHROME_VERSION_EXTRA" => extra.empty? ? "stable" : extra,
+      }
+    end
   end
 
   def caveats

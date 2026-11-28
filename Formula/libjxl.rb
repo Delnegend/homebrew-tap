@@ -13,6 +13,8 @@ class Libjxl < Formula
   depends_on arch: :x86_64
   depends_on :linux
 
+  conflicts_with "jpeg-xl", because: "both install `cjxl` and `djxl` binaries"
+
   def install
     bin.install "tools/cjxl", "tools/djxl"
   end

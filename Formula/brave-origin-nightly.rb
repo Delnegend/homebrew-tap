@@ -10,7 +10,7 @@ class BraveOriginNightly < BraveOriginFormula
   sha256 "b6f69ee79015143b48546700f60ca02a10b4b9ad51edc0b6f3250ac0b4533d53"
   license "MPL-2.0"
 
-  channel "brave-origin-nightly"
+  channel "brave-origin-nightly", arch: "amd64"
 
   depends_on arch: :x86_64
   depends_on :linux

@@ -10,7 +10,7 @@ class BraveOriginBeta < BraveOriginFormula
   sha256 "7098386bf50eddeadfa0ff4c938b8336d7b7df3725b2b122589f22c5813d03c8"
   license "MPL-2.0"
 
-  channel "brave-origin-beta"
+  channel "brave-origin-beta", arch: "amd64"
 
   depends_on arch: :x86_64
   depends_on :linux
