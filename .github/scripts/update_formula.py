@@ -28,6 +28,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -52,6 +53,8 @@ SHA256_LINE = re.compile(r'sha256 "[a-f0-9]*"')
 TAG = re.compile(r"^v\d+(?:\.\d+)+$")
 
 RELEASE_CACHE: dict[tuple[str, int], list] = {}
+RELEASE_CACHE_LOCK = threading.Lock()
+RELEASE_PAGE_LOCKS: dict[tuple[str, int], threading.Lock] = {}
 
 
 @dataclass
@@ -69,39 +72,77 @@ def highest(versions: list[str]) -> str | None:
     return max(versions, key=lambda value: [int(part) for part in value.split(".")], default=None)
 
 
-def newest_asset_version(repo: str, asset_name: str, current: str) -> str | None:
-    """Newest version that actually ships ``asset_name``, or None.
+def fetch_release_page(repo: str, page: int) -> list:
+    """Fetch one page of GitHub releases, shared safely across worker threads."""
+    key = (repo, page)
+    with RELEASE_CACHE_LOCK:
+        cached = RELEASE_CACHE.get(key)
+        if cached is not None:
+            return cached
+        page_lock = RELEASE_PAGE_LOCKS.setdefault(key, threading.Lock())
+
+    with page_lock:
+        with RELEASE_CACHE_LOCK:
+            cached = RELEASE_CACHE.get(key)
+            if cached is not None:
+                return cached
+
+        headers = {"Accept": "application/vnd.github+json"}
+        token = os.environ.get("GH_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+
+        url = (
+            f"https://api.github.com/repos/{repo}/releases"
+            f"?per_page={RELEASES_PER_PAGE}&page={page}"
+        )
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as response:
+                releases = json.loads(response.read())
+        except (urllib.error.URLError, json.JSONDecodeError) as error:
+            raise RuntimeError(f"release lookup for {repo} failed: {error}") from error
+
+        # One page of releases is around ten megabytes of JSON, and the
+        # Brave formulae all read the same repository's page.
+        with RELEASE_CACHE_LOCK:
+            RELEASE_CACHE[key] = releases
+        return releases
+
+
+def newest_release_version(repo: str) -> str | None:
+    """Newest published non-prerelease GitHub release version, or None."""
+    for page in range(1, RELEASE_PAGES + 1):
+        releases = fetch_release_page(repo, page)
+        if not releases:
+            return None
+        versions = []
+        for release in releases:
+            if release.get("draft") or release.get("prerelease"):
+                continue
+            tag_version = (release.get("tag_name") or "").lstrip("v")
+            if re.fullmatch(r"\d+(?:\.\d+)+", tag_version):
+                versions.append(tag_version)
+        best = highest(versions)
+        if best is not None:
+            return best
+    return None
+
+
+def newest_asset_version(repo: str, asset_names: list[str], current: str) -> str | None:
+    """Newest version that ships all ``asset_names`` together, or None.
 
     One page of hits is enough in practice; scanning further only costs quota.
     """
-    if current in asset_name:
-        prefix, _, suffix = asset_name.partition(current)
-        pattern = re.compile(rf"^{re.escape(prefix)}(\d+(?:\.\d+)+){re.escape(suffix)}$")
-        version_from_asset = True
-    else:
-        pattern = re.compile(rf"^{re.escape(asset_name)}$")
-        version_from_asset = False
-
-    headers = {"Accept": "application/vnd.github+json"}
-    token = os.environ.get("GH_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
+    matchers: list[tuple[re.Pattern[str], bool]] = []
+    for asset_name in asset_names:
+        if current in asset_name:
+            prefix, _, suffix = asset_name.partition(current)
+            matchers.append((re.compile(rf"^{re.escape(prefix)}(\d+(?:\.\d+)+){re.escape(suffix)}$"), True))
+        else:
+            matchers.append((re.compile(rf"^{re.escape(asset_name)}$"), False))
 
     for page in range(1, RELEASE_PAGES + 1):
-        releases = RELEASE_CACHE.get((repo, page))
-        if releases is None:
-            url = (
-                f"https://api.github.com/repos/{repo}/releases"
-                f"?per_page={RELEASES_PER_PAGE}&page={page}"
-            )
-            try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=headers)) as response:
-                    releases = json.loads(response.read())
-            except (urllib.error.URLError, json.JSONDecodeError) as error:
-                raise RuntimeError(f"release lookup for {repo} failed: {error}") from error
-            # One page of releases is around ten megabytes of JSON, and the
-            # Brave formulae all read the same repository's page.
-            RELEASE_CACHE[(repo, page)] = releases
+        releases = fetch_release_page(repo, page)
         if not releases:
             return None
         versions = []
@@ -110,14 +151,19 @@ def newest_asset_version(repo: str, asset_name: str, current: str) -> str | None
                 continue
             tag_name = release.get("tag_name") or ""
             tag_version = tag_name.lstrip("v")
-            assets = release.get("assets") or []
-            for asset in assets:
-                name = asset.get("name") or ""
-                if match := pattern.fullmatch(name):
-                    if version_from_asset:
-                        versions.append(match.group(1))
-                    elif re.fullmatch(r"\d+(?:\.\d+)+", tag_version):
-                        versions.append(tag_version)
+            assets = [asset.get("name") or "" for asset in (release.get("assets") or [])]
+            matched_versions: list[set[str]] = []
+            for pattern, version_from_asset in matchers:
+                per_asset: set[str] = set()
+                for name in assets:
+                    if match := pattern.fullmatch(name):
+                        if version_from_asset:
+                            per_asset.add(match.group(1))
+                        elif re.fullmatch(r"\d+(?:\.\d+)+", tag_version):
+                            per_asset.add(tag_version)
+                matched_versions.append(per_asset)
+            common = set.intersection(*matched_versions) if matched_versions else set()
+            versions.extend(common)
         best = highest(versions)
         if best is not None:
             return best
@@ -179,11 +225,11 @@ def refresh_checksums(source: str, latest: str, warnings: list[str]) -> str | No
         warnings.append(f"no versioned URLs found matching v{latest}")
         return None
 
+    unique_urls = list(dict.fromkeys(url for url, _ in targets))
     failed = False
 
-    def fetch(target: tuple[str, int]) -> tuple[int, str] | None:
+    def fetch(url: str) -> tuple[str, str] | None:
         nonlocal failed
-        url, sha_index = target
         print(f"Fetching {url} ...")
         checksum = sha256(url)
         if checksum is None:
@@ -191,16 +237,16 @@ def refresh_checksums(source: str, latest: str, warnings: list[str]) -> str | No
             failed = True
             return None
         print(f"  sha256 {checksum}")
-        return sha_index, checksum
+        return url, checksum
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=len(targets) or 1) as pool:
-        checksums = [check for check in pool.map(fetch, targets) if check is not None]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(unique_urls) or 1) as pool:
+        checksum_by_url = dict(check for check in pool.map(fetch, unique_urls) if check is not None)
 
-    if failed or len(checksums) != len(targets):
+    if failed or len(checksum_by_url) != len(unique_urls):
         return None
 
-    for sha_index, checksum in checksums:
-        lines[sha_index] = SHA256_LINE.sub(f'sha256 "{checksum}"', lines[sha_index])
+    for url, sha_index in targets:
+        lines[sha_index] = SHA256_LINE.sub(f'sha256 "{checksum_by_url[url]}"', lines[sha_index])
     return "\n".join(lines)
 
 
@@ -234,17 +280,23 @@ def update_formula(path: str) -> Result:
             return result
 
         download_urls = [m.group(1) for m in URL_LINE.finditer(original)]
-        release_assets = [
-            url.rsplit("/", 1)[-1]
-            for url in download_urls
-            if "/releases/download/" in url
-        ]
-        asset = release_assets[0] if release_assets else ""
+        release_assets = list(
+            dict.fromkeys(
+                url.rsplit("/", 1)[-1]
+                for url in download_urls
+                if "/releases/download/" in url
+            )
+        )
+        uses_github_releases = bool(re.search(r"strategy\s+:github_releases", original))
         latest = None
         if repo and release_assets:
-            latest = newest_asset_version(repo, asset, current)
+            latest = newest_asset_version(repo, release_assets, current)
             if latest is None:
-                result.warnings.append(f"{path}: no release asset matching {asset}")
+                result.warnings.append(f"{path}: no release ships all assets {', '.join(release_assets)}")
+        elif repo and uses_github_releases:
+            latest = newest_release_version(repo)
+            if latest is None:
+                result.warnings.append(f"{path}: no GitHub release found for {repo}")
         elif repo:
             latest = newest_tag(repo)
             if latest is None:
