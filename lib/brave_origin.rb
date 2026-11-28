@@ -154,9 +154,9 @@ class BraveOriginFormula < Formula
 
           systemctl --user show-environment | grep XDG_DATA_DIRS
 
-        All three channels share one profile directory,
-        `~/.config/BraveSoftware/Brave-Origin`. Start them with separate
-        `--user-data-dir` arguments if you want to keep them apart.
+        Each channel keeps its own profile directory under
+        `~/.config/BraveSoftware/` (this channel uses
+        `~/.config/BraveSoftware/#{display_name.tr(" ", "-")}`).
       EOS
     end
   end
