@@ -1,8 +1,8 @@
 class RsrpcBridge < Formula
   desc "Wine/Proton IPC bridge connecting Windows games to the host rsRPC socket"
   homepage "https://github.com/Delnegend/rsRPC"
-  url "https://github.com/Delnegend/rsRPC/releases/download/v0.30.2/rsrpc-bridge-0.30.2-i686-pc-windows-gnu.zip"
-  sha256 "2f234ab6e75880563e3dd78981ff73b8efab1e0e1c3e2e8e70225d571b554897"
+  url "https://github.com/Delnegend/rsRPC/releases/download/v0.30.3/rsrpc-bridge-0.30.3-i686-pc-windows-gnu.zip"
+  sha256 "a0081069d36d21a9152e53dcd041fbc3ef90932a79ad0d3ab6865b5eb62cdec7"
   license "MIT"
 
   livecheck do

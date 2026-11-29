@@ -1,8 +1,8 @@
 class CommonFacade < Formula
   desc "Validate and generate README.md and LICENSE files from README.yml"
   homepage "https://github.com/Delnegend/common-facade"
-  url "https://github.com/Delnegend/common-facade/releases/download/v0.1.3/common-facade-0.1.3-linux-amd64.tar.xz"
-  sha256 "18874f4bd278b9b65946769867cf52f0065ff3b364327b315e44048566a701d8"
+  url "https://github.com/Delnegend/common-facade/releases/download/v0.1.4/common-facade-0.1.4-linux-amd64.tar.xz"
+  sha256 "065ff1992b25b428a57aced2fc7a982562c04461b8e9b1e969b46f92ae6eedd0"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do

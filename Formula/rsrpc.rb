@@ -10,20 +10,20 @@ class Rsrpc < Formula
 
   # macOS builds from the release tag: only linux x64 ships prebuilt.
   on_macos do
-    url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.2.tar.gz"
-    sha256 "9023ed9b4077147d2b61291be6013f617f83599be7e2b31fdf3df8d4b0fff383"
+    url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.3.tar.gz"
+    sha256 "dd3f4accca8f91ed349b8a6c4e2973309919cb53b15edc7c7212ecbb5a0a4534"
     depends_on "rust" => :build
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Delnegend/rsRPC/releases/download/v0.30.2/rsrpc-0.30.2-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "e2f124af172aa7bb57851948ccfbc78a800fdb19bbfc1f4c6effe8b5338d6c59"
+      url "https://github.com/Delnegend/rsRPC/releases/download/v0.30.3/rsrpc-0.30.3-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "40b174610c44fe2cc02f779df9a786e0ca0ca36c96cd91d2f2265120494c86c6"
     end
     # No prebuilt linux-arm64 artifact yet, so build from the release tag.
     on_arm do
-      url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.2.tar.gz"
-      sha256 "9023ed9b4077147d2b61291be6013f617f83599be7e2b31fdf3df8d4b0fff383"
+      url "https://github.com/Delnegend/rsRPC/archive/refs/tags/v0.30.3.tar.gz"
+      sha256 "dd3f4accca8f91ed349b8a6c4e2973309919cb53b15edc7c7212ecbb5a0a4534"
       depends_on "rust" => :build
     end
   end

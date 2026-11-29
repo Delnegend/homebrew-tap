@@ -1,8 +1,8 @@
 class ArtefactCli < Formula
   desc "Remove JPEG compression artefacts"
   homepage "https://github.com/Delnegend/artefact"
-  url "https://github.com/Delnegend/artefact/archive/refs/tags/v1.1.0.tar.gz"
-  sha256 "cd72546f1a7f369114d5f42e979f11f46e2b277e0d642bfa671f6b069080e363"
+  url "https://github.com/Delnegend/artefact/archive/refs/tags/v1.1.1.tar.gz"
+  sha256 "1dff29e1030ad5cdead9333f5c6af9251934eb1562efc68c34331cde0e59aba9"
   license any_of: ["Apache-2.0", "MIT"]
   head "https://github.com/Delnegend/artefact.git", branch: "main"
 

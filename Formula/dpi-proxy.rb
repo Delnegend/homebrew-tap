@@ -1,8 +1,8 @@
 class DpiProxy < Formula
   desc "HTTP proxy for networks with traffic inspection"
   homepage "https://github.com/Delnegend/dpi-proxy"
-  url "https://github.com/Delnegend/dpi-proxy/releases/download/v0.8.0/dpi-proxy-0.8.0-x86_64-unknown-linux-musl.tar.xz"
-  sha256 "b2c56d81377d46eabbd3a7ab890ff0f880e9d0535220a2816e8adb13497a867f"
+  url "https://github.com/Delnegend/dpi-proxy/releases/download/v0.8.1/dpi-proxy-0.8.1-x86_64-unknown-linux-musl.tar.xz"
+  sha256 "f202545414972a0b11fab35721927f021947ac9e40b7bf8010ca592892434200"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
