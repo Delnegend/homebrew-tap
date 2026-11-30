@@ -38,7 +38,6 @@ brew upgrade
 | `brave-origin` | Brave browser, every feature on, from the upstream Linux release zip ([upstream](https://github.com/brave/brave-browser)) |
 | `brave-origin-beta` | Same browser, beta channel |
 | `brave-origin-nightly` | Same browser, nightly channel |
-| `common-facade` | Validate and generate `README.md` and `LICENSE` files from `README.yml` ([repo](https://github.com/Delnegend/common-facade)), Linux x86-64 |
 | `dpi-proxy` | HTTP proxy that helps applications reach services blocked by network traffic inspection ([repo](https://github.com/Delnegend/dpi-proxy)), Linux x86-64 |
 | `libjxl` | JPEG XL encoder and decoder (`cjxl` and `djxl`) ([upstream](https://github.com/libjxl/libjxl)) |
 | `mikrotik-mcp` | MCP server for MikroTik routers ([repo](https://github.com/Delnegend/mikrotik-mcp-server)) |
@@ -46,6 +45,7 @@ brew upgrade
 | `rsrpc-bridge` | Proton/Wine IPC bridge for the above ([repo](https://github.com/Delnegend/rsRPC)); a Steam launch option, not a command |
 | `segotep-digital` | Segotep cooler driver and service ([repo](https://github.com/Delnegend/segotep-digital)) |
 | `spacebadgers` | Fast and clean SVG badge generator, installs the `badgers-cli` command ([repo](https://github.com/SplittyDev/spacebadgers)), built from source |
+| `stencil` | Validate and sync repository facades and configuration ([repo](https://github.com/Delnegend/stencil)), Linux x86-64 |
 | `zero-g-agy-integration` | Reports the Antigravity CLI's quota, plan and usage to a Zero-G gateway, as a `brew services` job and an `agy` hook ([repo](https://github.com/Delnegend/zero-g)), Linux x86-64 and arm64 |
 
 ## License
