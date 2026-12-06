@@ -39,6 +39,7 @@ brew upgrade
 | `brave-origin-beta` | Same browser, beta channel |
 | `brave-origin-nightly` | Same browser, nightly channel |
 | `dpi-proxy` | HTTP proxy that helps applications reach services blocked by network traffic inspection ([repo](https://github.com/Delnegend/dpi-proxy)), Linux x86-64 |
+| `ferrdp` | Pure-Rust Wayland RDP server with H.264 EGFX video, PipeWire audio, and KDE `krdpserverrc` compatibility ([repo](https://github.com/Delnegend/ferrdp)), Linux x86-64 |
 | `libjxl` | JPEG XL encoder and decoder (`cjxl` and `djxl`) ([upstream](https://github.com/libjxl/libjxl)) |
 | `mikrotik-mcp` | MCP server for MikroTik routers ([repo](https://github.com/Delnegend/mikrotik-mcp-server)) |
 | `rsrpc` | Discord Rich Presence server ([repo](https://github.com/Delnegend/rsRPC)), fork of [SpikeHD/rsRPC](https://github.com/SpikeHD/rsRPC) |
