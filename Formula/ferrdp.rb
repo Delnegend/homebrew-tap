@@ -17,6 +17,33 @@ class Ferrdp < Formula
     bin.install "ferrdp"
   end
 
+  service do
+    # `opt_bin` survives `brew upgrade`, which `bin` does not.
+    run [opt_bin/"ferrdp"]
+    keep_alive true
+    restart_delay 5
+    working_dir HOMEBREW_PREFIX
+    log_path var/"log/ferrdp.log"
+    error_log_path var/"log/ferrdp.error.log"
+  end
+
+  def caveats
+    <<~EOS
+      Verify your resolved settings (reads ferrdprc or KDE krdpserverrc):
+
+        ferrdp --check-config
+
+      Run it as a managed background service (stop KDE's krdpserver first if
+      it is already listening on port 3389):
+
+        brew services start ferrdp
+
+      Follow the logs with:
+
+        tail -f #{var}/log/ferrdp.log
+    EOS
+  end
+
   test do
     assert_match "ferrdp #{version}", shell_output("#{bin}/ferrdp --version")
   end
