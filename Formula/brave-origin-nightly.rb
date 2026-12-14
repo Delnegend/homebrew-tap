@@ -6,8 +6,8 @@ class BraveOriginNightly < BraveOriginFormula
   # Upstream ships the arm64 archive for this channel only intermittently
   # (1.99.7 has one, 1.99.9 does not), so nightly stays amd64-only until every
   # release carries it.
-  url "https://github.com/brave/brave-browser/releases/download/v1.103.35/brave-origin-nightly-1.103.35-linux-amd64.zip"
-  sha256 "0f532c83f96d714a23588c6740529f0e7894164de26c46ce7ca618c5f4e0976c"
+  url "https://github.com/brave/brave-browser/releases/download/v1.103.38/brave-origin-nightly-1.103.38-linux-amd64.zip"
+  sha256 "57d1d12fa904164e15d4c152bdacaf85894542bd52f218896716e067e9a57460"
   license "MPL-2.0"
 
   channel "brave-origin-nightly", arch: "amd64"

@@ -1,8 +1,8 @@
 class Stencil < Formula
   desc "Validate and sync repository facades and configuration"
   homepage "https://github.com/Delnegend/stencil"
-  url "https://github.com/Delnegend/stencil/releases/download/v1.5.1/stencil-1.5.1-x86_64-unknown-linux-musl.tar.xz"
-  sha256 "1a9f1117e11894bc7aa8428acdde794335a8616ec4749b880772d4460ba1d469"
+  url "https://github.com/Delnegend/stencil/releases/download/v1.7.1/stencil-1.7.1-x86_64-unknown-linux-musl.tar.xz"
+  sha256 "42bae88b12989390adf296cc5ee464caf40ec1593777f8e953d48adae95efb59"
   license any_of: ["MIT", "Apache-2.0"]
 
   livecheck do
