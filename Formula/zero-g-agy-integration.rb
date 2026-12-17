@@ -9,13 +9,13 @@ class ZeroGAgyIntegration < Formula
   end
 
   on_intel do
-    url "https://github.com/Delnegend/zero-g/releases/download/v1.14.0/zero-g-agy-integration-1.14.0-x86_64-unknown-linux-musl.tar.xz"
-    sha256 "541e5490ef396282454f178bbba48bad7e6ca50b9d7b192aa420454ca31fdc2f"
+    url "https://github.com/Delnegend/zero-g/releases/download/v1.14.1/zero-g-agy-integration-1.14.1-x86_64-unknown-linux-musl.tar.xz"
+    sha256 "92d95e9d9fc2bf14235682c630e0ca6ed9f6ba90695f7baa3ed554a57b5aadd9"
   end
 
   on_arm do
-    url "https://github.com/Delnegend/zero-g/releases/download/v1.14.0/zero-g-agy-integration-1.14.0-aarch64-unknown-linux-musl.tar.xz"
-    sha256 "40a8fd76837874283d2fa4adbb112436e154e3cdf58f47e9125aaba862048b38"
+    url "https://github.com/Delnegend/zero-g/releases/download/v1.14.1/zero-g-agy-integration-1.14.1-aarch64-unknown-linux-musl.tar.xz"
+    sha256 "c53d1c65cb22cfdf8e63f2af9076f42d8a6f037b116c7723f1af4f3472e32d41"
   end
 
   depends_on :linux
