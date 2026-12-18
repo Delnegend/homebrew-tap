@@ -6,8 +6,8 @@ class BraveOriginBeta < BraveOriginFormula
   # Upstream ships the arm64 archive for this channel only intermittently
   # (1.98.47 has one, 1.98.48 does not), so beta stays amd64-only until every
   # release carries it.
-  url "https://github.com/brave/brave-browser/releases/download/v1.102.71/brave-origin-beta-1.102.71-linux-amd64.zip"
-  sha256 "52fcaa68bc1e6fe68a255a94905d7084c8e53e8a9835fbf9cdb9765cd66e8150"
+  url "https://github.com/brave/brave-browser/releases/download/v1.103.51/brave-origin-beta-1.103.51-linux-amd64.zip"
+  sha256 "bdc005ed68baf6461c88bab8ef2d3d32485e66ffab3690125257166ff512f44f"
   license "MPL-2.0"
 
   channel "brave-origin-beta", arch: "amd64"
