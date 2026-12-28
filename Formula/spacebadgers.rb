@@ -7,7 +7,7 @@ class Spacebadgers < Formula
   sha256 "5c88e7e95a5c73d60f72f4b2d9366e924f143f7e74f10757ccc6bc9aa3df20e3"
   license "MIT"
 
-  # The hourly updater only follows GitHub tags and release assets, which this
+  # The daily updater only follows GitHub tags and release assets, which this
   # project does not have. Bump the url and sha256 by hand when crates.io
   # (https://crates.io/crates/badgers-cli) lists a newer badgers-cli.
   livecheck do
