@@ -1,8 +1,8 @@
 class Ferrdp < Formula
   desc "Pure-Rust Wayland RDP server with H.264 EGFX video and PipeWire audio"
   homepage "https://github.com/Delnegend/ferrdp"
-  url "https://github.com/Delnegend/ferrdp/releases/download/v0.3.0/ferrdp-0.3.0-x86_64-unknown-linux-gnu.tar.xz"
-  sha256 "c8a1885d4aad45272423476f39ff09fb8d0b241adfb136c7df8dc492913256ad"
+  url "https://github.com/Delnegend/ferrdp/releases/download/v0.3.1/ferrdp-0.3.1-x86_64-unknown-linux-gnu.tar.xz"
+  sha256 "c465fd6639066f24500f9f59963ce7539140f74718e6c1d7b104d6ba8cb97b38"
   license any_of: ["LGPL-2.1-only", "LGPL-3.0-only"]
 
   livecheck do

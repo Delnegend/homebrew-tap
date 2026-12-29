@@ -7,13 +7,13 @@ class BraveOrigin < BraveOriginFormula
 
   # Upstream ships every stable release for both architectures.
   on_intel do
-    url "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-origin-1.101.68-linux-amd64.zip"
-    sha256 "32ceec792f30572b810dd1d7976fa3039e01117ec94e25af6a665c211812177f"
+    url "https://github.com/brave/brave-browser/releases/download/v1.102.73/brave-origin-1.102.73-linux-amd64.zip"
+    sha256 "49971e3e267739d0b509d7a8eedf5427aa04f78d9bc00a52adc8f9cc1b672e1c"
   end
 
   on_arm do
-    url "https://github.com/brave/brave-browser/releases/download/v1.101.68/brave-origin-1.101.68-linux-arm64.zip"
-    sha256 "6bf9123fa6b429cef6dd0b69594961c9a9e607ee23cc2372ece61305ee01e533"
+    url "https://github.com/brave/brave-browser/releases/download/v1.102.73/brave-origin-1.102.73-linux-arm64.zip"
+    sha256 "df93f7bfdb30f59256c5b58b69fe0dc908003f08c7de8a296f18c8042f8cdf7e"
   end
 
   channel "brave-origin"
