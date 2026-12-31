@@ -48,6 +48,7 @@ brew upgrade
 | `spacebadgers` | Fast and clean SVG badge generator, installs the `badgers-cli` command ([repo](https://github.com/SplittyDev/spacebadgers)), built from source |
 | `stencil` | Validate and sync repository facades and configuration ([repo](https://github.com/Delnegend/stencil)), Linux x86-64 |
 | `zero-g-agy-integration` | Reports the Antigravity CLI's quota, plan and usage to a Zero-G gateway, as a `brew services` job and an `agy` hook ([repo](https://github.com/Delnegend/zero-g)), Linux x86-64 and arm64 |
+| `ztna-cli` | Headless client for Viettel Mobility Suite (ZTNA/SDP): SOCKS5 proxy, port forwards and route mode ([repo](https://github.com/Vessel9457/ztna-agent)), Linux x86-64 |
 
 ## License
 
