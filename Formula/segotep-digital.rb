@@ -14,13 +14,13 @@ class SegotepDigital < Formula
   end
 
   on_intel do
-    url "https://github.com/Delnegend/segotep-digital/releases/download/v1.1.9/segotep-digital-1.1.9-x86_64-unknown-linux-musl.tar.xz"
-    sha256 "175baee9cc091937fc5ac06ed547e7f71253ca29fbdc0333c209885ed04ac73e"
+    url "https://github.com/Delnegend/segotep-digital/releases/download/v1.1.10/segotep-digital-1.1.10-x86_64-unknown-linux-musl.tar.xz"
+    sha256 "4714d49f80ec6021d2bd037eef405de7dae388564086ace7a427c9a6ffb35623"
   end
 
   on_arm do
-    url "https://github.com/Delnegend/segotep-digital/releases/download/v1.1.9/segotep-digital-1.1.9-aarch64-unknown-linux-musl.tar.xz"
-    sha256 "fa2a7085cf1c6b58f90dfc2c8af3829db224a6cf489e7d51c6988c0e8b403110"
+    url "https://github.com/Delnegend/segotep-digital/releases/download/v1.1.10/segotep-digital-1.1.10-aarch64-unknown-linux-musl.tar.xz"
+    sha256 "a6713ff52e4177e17d68cbaee5e18e828ce7a895a9d704930e1ab61870fa03ea"
   end
 
   depends_on :linux

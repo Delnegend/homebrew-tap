@@ -17,20 +17,20 @@ class MikrotikMcp < Formula
   # platform builds from the source tag, so the formula and the release
   # assets cannot disagree about what exists.
   on_macos do
-    url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.6.tar.gz"
-    sha256 "ccfd61d372d09b7aa014a0938ae52f5e27a0dbf11688cd5fe982bde1888642f7"
+    url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.7.tar.gz"
+    sha256 "5a4e3cb012aca59d6762a6d5f2941fc9a711376d01a73ee6ebb7d9e383bdec1a"
     depends_on "go" => :build
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.6.tar.gz"
-      sha256 "ccfd61d372d09b7aa014a0938ae52f5e27a0dbf11688cd5fe982bde1888642f7"
+      url "https://github.com/Delnegend/mikrotik-mcp-server/archive/refs/tags/v0.4.7.tar.gz"
+      sha256 "5a4e3cb012aca59d6762a6d5f2941fc9a711376d01a73ee6ebb7d9e383bdec1a"
       depends_on "go" => :build
     end
     on_intel do
-      url "https://github.com/Delnegend/mikrotik-mcp-server/releases/download/v0.4.6/mikrotik-mcp-0.4.6-linux-amd64.tar.xz"
-      sha256 "beb164d669c55bb85c056de3d4169e8d8278dc31568b105796862d17eb3b81b8"
+      url "https://github.com/Delnegend/mikrotik-mcp-server/releases/download/v0.4.7/mikrotik-mcp-0.4.7-linux-amd64.tar.xz"
+      sha256 "88bca530c7a81cbf8fd592a897ada722ff1ec8037c4d4c7a4c0077b6d98ac719"
     end
   end
 
